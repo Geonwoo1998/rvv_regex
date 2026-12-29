@@ -11,11 +11,11 @@ loop_vector:
 
     # 2) Load chunks of prefix and str
     vle8.v v8, (a1)          # Load prefix chunk into v8
-    vle8.v v9, (a0)          # Load str chunk into v9
+    vle8.v v16, (a0)          # Load str chunk into v16
     csrr t1, vl              # Actual VL for this chunk
 
     # 3) Compare prefix and str
-    vmsne.vv v0, v8, v9      # v0: mask of mismatches
+    vmsne.vv v0, v8, v16      # v0: mask of mismatches
     vfirst.m a4, v0          # Find first mismatch index
     bge a4, zero, return_false  # Mismatch found
 
@@ -29,7 +29,7 @@ loop_vector:
     add a0, a0, t1           # Move str pointer
 
     # 6) Check for end of str (NULL in str)
-    vmseq.vi v0, v9, 0       # Check for NULLs in str
+    vmseq.vi v0, v16, 0       # Check for NULLs in str
     vfirst.m a4, v0
     bge a4, zero, return_false  # NULL in str before prefix ends
 
