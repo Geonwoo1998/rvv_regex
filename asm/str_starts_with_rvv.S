@@ -53,13 +53,13 @@ loop_vector:
     # prefix에서 chunk(=vl)만큼 로드
     vle8ff.v v8, (a1)
     # str에서도 동일 chunk만큼 로드
-    vle8ff.v v9, (a0)
+    vle8ff.v v16, (a0)
 
     # 이번에 실제 로드된 개수 (vl)
     csrr    t1, vl
 
     # 두 벡터 비교: 다르면(mask=1)
-    vmsne.vv v0, v8, v9
+    vmsne.vv v0, v8, v16
     # mismatch가 처음 발생한 인덱스
     vfirst.m t3, v0
 
